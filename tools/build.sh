@@ -9,3 +9,7 @@ python3 chains.py  > build/chains.log   # استخراج الأسانيد
 python3 resolve.py > build/resolve.log  # تمييز الرواة
 python3 export.py                       # names.json و chains.json
 python3 texts.py                        # t/ و refs.json
+[ -d build/hadith-api ] || { git clone --depth 1 --filter=blob:none --no-checkout https://github.com/fawazahmed0/hadith-api build/hadith-api
+  git -C build/hadith-api checkout HEAD -- info.json editions/ara-{abudawud,tirmidhi,nasai,ibnmajah}.json; }
+python3 grades.py                       # grades.json
+python3 version.py                      # ختم نسخة العمل دون اتصال

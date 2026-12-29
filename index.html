@@ -2,8 +2,13 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>نهر الإسناد</title>
 <meta name="description" content="رسم تفاعلي لأسانيد الحديث في الكتب التسعة على هيئة نهر ينزل من النبي ﷺ إلى الصحابة والتابعين حتى المصنفين. يضغط القارئ على راوٍ فيضيء مجراه وتظهر شيوخه وتلاميذه، ويبحث عن راوٍ ويختار كتابًا. خلفية ليلية ومجارٍ مائية متحركة. شجرة إسناد، شبكة رواة، مخطط سانكي.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#041821">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نهر الإسناد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Markazi+Text:wght@400;500;600;700&display=swap">
@@ -21,6 +26,10 @@ h1,h2,h3,p{margin:0}
 <style>
 header{padding-block:18px 12px}h1{font-size:clamp(38px,7vw,52px);line-height:1.05;font-weight:700}
 header p{color:var(--mut);max-width:62ch;margin-top:4px}
+header{padding-top:max(18px,env(safe-area-inset-top))}
+#in{margin-top:10px;min-height:46px;padding:2px 20px;border:0;border-radius:11px;background:var(--water);color:#04252f;font-weight:600;font-size:20px}
+#up{background:#0f5a45;padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}#up[hidden]{display:none}#up button{min-height:44px;border:1px solid #fff8;border-radius:10px;background:none;padding:0 16px}
+#ih{background:#0b3341;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--sel);border-radius:14px;padding:18px 20px;width:min(92vw,430px)}#ih::backdrop{background:#0009}#ih h2{font-size:28px}#ih ol{margin:8px 0 14px;padding-inline-start:24px;line-height:1.7}#ih form button{min-height:46px;width:100%;border:0;border-radius:11px;background:var(--water);color:#04252f;font-weight:600}
 .bar{position:sticky;top:0;z-index:5;background:var(--deep);border-block:1px solid var(--line);padding-block:8px;display:grid;gap:8px}
 .r1{display:flex;gap:8px}.sb{position:relative;flex:1}
 #q,#bk{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:19px}
@@ -34,7 +43,9 @@ header p{color:var(--mut);max-width:62ch;margin-top:4px}
 .r2 label{flex:1;display:flex;align-items:center;gap:8px;color:var(--mut);white-space:nowrap}
 #n{flex:1;width:40px;accent-color:var(--water);height:44px}
 </style>
-<header class="g"><h1>نهر الإسناد</h1><p>كيف جرى الحديث من النبي ﷺ حتى الكتب التسعة. اضغط أي راوٍ ليضيء مجراه من فوقه ومن تحته.</p></header>
+<header class="g"><h1>نهر الإسناد</h1><p>كيف جرى الحديث من النبي ﷺ حتى الكتب التسعة. اضغط أي راوٍ ليضيء مجراه من فوقه ومن تحته.</p><button id="in" hidden>تثبيت التطبيق</button></header>
+<div id="up" class="g" role="status" hidden><span>توجد نسخة أحدث.</span><button>حدّث الآن</button></div>
+<dialog id="ih" aria-labelledby="iht"><h2 id="iht">تثبيت نهر الإسناد</h2><div></div><form method="dialog"><button>حسنًا</button></form></dialog>
 <div class="bar g">
 <div class="r1"><div class="sb"><input id="q" type="search" autocomplete="off" placeholder="ابحث عن راوٍ" aria-label="ابحث عن راوٍ"><div id="sg" hidden></div></div>
 <select id="bk" aria-label="الكتاب"><option value="-1">كل الكتب</option></select></div>
@@ -68,8 +79,13 @@ header p{color:var(--mut);max-width:62ch;margin-top:4px}
 .go.s{background:none;border:1px solid var(--water);color:var(--ink);font-weight:500;font-size:19px;min-height:44px}
 #pn.rd{max-height:88vh}.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.fl label{display:grid;gap:2px;color:var(--mut);font-size:17px;min-width:0}.fl select{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:2px 10px;font:inherit}
 .hd{border-top:1px solid var(--line)}.hd>button{display:block;width:100%;background:none;border:0;text-align:start;padding:10px 0;min-height:44px}
-.hd>button b{color:var(--sel);font-weight:600;font-size:21px}.hd>button span{display:block;color:var(--mut);font-size:18px;line-height:1.4}
+.hd>button b{color:var(--sel);font-weight:600;font-size:21px}.hd>button>span{display:block;color:var(--mut);font-size:18px;line-height:1.4}
 .hd p{font-family:'Markazi Text',serif;font-size:24px;line-height:1.75;padding:2px 0 10px;overflow-wrap:anywhere}
+.fl .w{grid-column:1/-1}
+.gd{display:inline-block;margin-inline-start:8px;padding:0 10px;border-radius:8px;border:1px solid var(--line);font-size:17px;line-height:1.55;font-weight:500;color:var(--ink);vertical-align:2px}
+.gd.k1{background:#0f5a45;border-color:#2c9a78}.gd.k2{background:#17506b;border-color:#3f93b8}.gd.k3{background:#6a4a10;border-color:#c08d2f}.gd.k4{background:#6e2323;border-color:#c96058}
+.hk{border:1px solid var(--line);border-radius:11px;padding:8px 12px 10px;margin-bottom:12px;display:grid;gap:6px;background:var(--bg)}.hk .gd{margin:0 0 0 6px}.hk div{line-height:1.5}
+.hk a{color:var(--water);display:flex;align-items:center;min-height:44px}.hk small{color:var(--mut);font-size:17px}
 .hd .cp{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px 14px;margin-bottom:14px}
 .rw b{font-weight:500}.rw span{color:var(--mut)}
 .ch{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.ch button{background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:40px;padding:2px 10px}.ch em{font-style:normal;color:var(--mut)}.ch .me{background:var(--sel);color:#3a1a05;font-weight:600}
@@ -85,7 +101,8 @@ body.p #ft{padding-bottom:50vh}
 <p id="cv"></p>
 <p>الأعداد آلية تقريبية بالمكرر، وتؤخذ لكل رواية سلسلة واحدة وإن تعددت طرقها. والأسماء المشتركة، مثل سفيان وحماد وهشام، مُيّزت بشيوخها وتلاميذها، وما لم يتبيّن منها تُرك في «غيرهم». والطبقات مقرّبة للعرض.</p>
 <p>لقراءة الأحاديث اضغط الراوي ثم «اقرأ أحاديثه». وأرقامها بترقيم العالمية كما في المصدر، وتختلف عن ترقيم فتح الباري ومحمد فؤاد عبد الباقي والرسالة.</p>
-<p>المصدر: نصوص الموطأ ومسند أحمد والدارمي والكتب الستة من <a href="https://github.com/mhashim6/Open-Hadith-Data">Open Hadith Data</a>، برخصة <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>، والبيانات المستخرجة منها هنا بالرخصة نفسها.</p></section>
+<p>درجات أحاديث السنن الأربع من أحكام الألباني، وأرقامها بترقيم طبعات السنن المشهورة: محيي الدين عبد الحميد لأبي داود، وشاكر للترمذي، وأبي غدة للنسائي، وعبد الباقي لابن ماجه. ولا يحمل المسند والموطأ والدارمي حكمًا مباشرًا، ويُذكر لبعض أحاديثها نظير اتحد متنه وصحابيه. والربط آلي، فراجع كتاب الشيخ قبل العزو إليه، فقد تراجع عن بعض أحكامه.</p>
+<p>المصدر: نصوص الموطأ ومسند أحمد والدارمي والكتب الستة من <a href="https://github.com/mhashim6/Open-Hadith-Data">Open Hadith Data</a>، برخصة <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>، والبيانات المستخرجة منها هنا بالرخصة نفسها. والأحكام من <a href="https://github.com/fawazahmed0/hadith-api">hadith-api</a>.</p></section>
 <script>
 {
 const $=i=>document.getElementById(i),ar=n=>n.toLocaleString('ar-EG'),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -181,23 +198,41 @@ function panel(){
 // قراءة الأحاديث: تُحمَّل النصوص أجزاءً عند الحاجة
 let RF=null;const TX=new Map(),refs=()=>RF||(RF=get('refs.json').catch(e=>{RF=null;throw e})),part=(b,n)=>{const k=b+'-'+Math.floor((n-1)/600);if(!TX.has(k))TX.set(k,get('t/'+k+'.json').catch(e=>{TX.delete(k);throw e}));return TX.get(k)};
 const nn=n=>n.toLocaleString('ar-EG',{useGrouping:false}),line=c=>c.s.map(v=>v<0?'…':NM[v][0]).join(' ← ');
+// أحكام الألباني
+let GR=null;const grs=()=>GR||(GR=get('grades.json').catch(e=>{GR=null;return null})),SN={2:'سنن أبي داود',3:'سنن الترمذي',4:'سنن النسائي',5:'سنن ابن ماجه'},HB=['صحيح البخاري','صحيح مسلم'];
+const gof=(G,b,n)=>{const a=G?.s[b]?.[n-1]||[],o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],...G.l[a[i+1]]]);return o},gx=(G,b,n)=>{const a=G?.x[b]?.[n]||[],o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+const gd=(x,k)=>mk('span','gd k'+k,x),uq=a=>[...new Map(a.map(g=>[g[1],g])).values()];
+const GF=[[-1,'الكل'],[1,'صحيح'],[2,'حسن'],[3,'ضعيف أو شاذ أو منكر'],[4,'ضعيف جدًا أو موضوع'],[5,'له نظير في الكتب الستة'],[0,'بلا حكم مباشر']];
+const gk=(G,b,n)=>{if(b<2)return[9];const a=gof(G,b,n);return a.length?a.map(g=>g[2]):gx(G,b,n).length?[0,5]:[0]};
+// كلمات من المتن للبحث عنها في كتب الألباني
+const key=t=>{t=t.replace(/[\u064b-\u0652\u0670\u0640]/g,'').replace(/ٱ/g,'ا');const M=[...t.matchAll(/صلى الله عليه وسلم/g)];const w=x=>x.replace(/[^\u0621-\u064a ]/g,' ').split(/\s+/).filter(Boolean),sk=/^(قال|قالت|أنه|انه|يقول|أن|ان|و|فقال|عن)$/;
+ for(const m of M){const a=w(t.slice(m.index+m[0].length));while(a.length&&sk.test(a[0]))a.shift();if(a.length>=4)return a.slice(0,8).join(' ')}return w(t).slice(-8).join(' ')};
+function hukm(G,b,n,tx){const d=mk('div','hk'),A=gof(G,b,n),X=gx(G,b,n);
+ if(b<2)return null;
+ if(!G){d.append(mk('div','','تعذّر تحميل الأحكام.'))}
+ else if(A.length){for(const[k,x,c]of A){const l=mk('div');l.append(gd(x,c),'حكم الألباني، «صحيح وضعيف '+SN[b]+'»، رقم '+nn(k));d.append(l)}if(uq(A).length>1)d.append(mk('small','','جُمعت هنا أكثر من رواية، ولكل رقم حكمه.'))}
+ else{d.append(mk('div','',SN[b]?'لا حكم للألباني على هذا الموضع في البيانات.':'ليس للألباني كتاب يحكم على أحاديث '+(b===6?'المسند':b===7?'الموطأ':'الدارمي')+' حديثًا حديثًا.'))}
+ for(const[q,m]of X){const l=mk('div'),g=uq(gof(G,q,m));for(const[,x,c]of g)l.append(gd(x,c));l.append(q<2?'متنه عن الصحابي نفسه في '+HB[q]+' '+nn(m):'متنه عن الصحابي نفسه في '+SN[q]+'، رقم '+gof(G,q,m).map(z=>nn(z[0])).join('، ')+'، وهذا حكم الألباني عليه هناك');d.append(l)}
+ if(X.length)d.append(mk('small','','الحكم على رواية النظير لا على إسناد هذا الموضع.'));
+ const a=mk('a','','ابحث عنه في كتب الألباني (الدرر السنية) ↗');a.href='https://dorar.net/hadith/search?q='+encodeURIComponent(key(tx))+'&m[]=1420';a.target='_blank';a.rel='noopener noreferrer';d.append(a);return d}
 async function reads(one){
  const p=$('pn'),me=sel;p.replaceChildren();p.classList.add('rd');p.scrollTop=0;
  const h=mk('header'),t=mk('div');h.append(t,shut());t.append(mk('h2','','أحاديث '+NM[me][0]));p.append(h);
  const bk=mk('button','go s','عودة إلى '+NM[me][0]);bk.onclick=()=>panel();p.append(bk);
  const fl=mk('div','fl'),cn=mk('div','big'),ls=mk('div'),mr=mk('button','go s','المزيد');cn.setAttribute('role','status');
  const A=one?[one]:L.filter(c=>c.s.includes(me)),nb=(c,d)=>{const v=c.s[c.s.indexOf(me)+d];return v===undefined?-2:v};
- let fu=-9,fd=-9;const sl=(x,d,set)=>{const m=new Map();for(const c of A){const v=nb(c,d);if(v>=0)m.set(v,(m.get(v)||0)+c.n)}if(!m.size)return;const l=mk('label','',x),q=mk('select'),o=mk('option','','الكل');o.value=-9;q.append(o);for(const[v,n]of[...m].sort((a,b)=>b[1]-a[1])){const o=mk('option','',NM[v][0]+' ('+ar(n)+')');o.value=v;q.append(o)}q.onchange=()=>{set(+q.value);fill()};l.append(q);fl.append(l)};
+ let fu=-9,fd=-9,fg=-1;const sl=(x,d,set)=>{const m=new Map();for(const c of A){const v=nb(c,d);if(v>=0)m.set(v,(m.get(v)||0)+c.n)}if(!m.size)return;const l=mk('label','',x),q=mk('select'),o=mk('option','','الكل');o.value=-9;q.append(o);for(const[v,n]of[...m].sort((a,b)=>b[1]-a[1])){const o=mk('option','',NM[v][0]+' ('+ar(n)+')');o.value=v;q.append(o)}q.onchange=()=>{set(+q.value);fill()};l.append(q);fl.append(l)};
  if(!one){sl('حدّث عن',1,v=>fu=v);sl('حدّث عنه',-1,v=>fd=v)}else p.append(mk('p','',line(one)));
  p.append(fl,cn,ls,mr);mr.hidden=true;cn.textContent='يُحمَّل…';let Q=[],at=0;
- let F;try{F=await refs()}catch(e){cn.textContent='تعذّر تحميل أرقام الأحاديث. اضغط «عودة» ثم أعد المحاولة.';return}
+ let F,G;try{[F,G]=await Promise.all([refs(),grs()])}catch(e){cn.textContent='تعذّر تحميل أرقام الأحاديث. اضغط «عودة» ثم أعد المحاولة.';return}
  if(!ls.isConnected)return;
- const more=()=>{for(const[c,n]of Q.slice(at,at+30)){const d=mk('div','hd'),b=mk('button');b.setAttribute('aria-expanded',false);b.append(mk('b','',BK[c.b]+' '+nn(n)),mk('span','',line(c)));d.append(b);let x=null;
+ if(G&&A.some(c=>c.b>1)){const l=mk('label','w','درجته عند الألباني (لغير الصحيحين)'),q=mk('select');for(const[v,x]of GF){const o=mk('option','',x);o.value=v;q.append(o)}q.onchange=()=>{fg=+q.value;fill()};l.append(q);fl.append(l)}
+ const more=()=>{for(const[c,n]of Q.slice(at,at+30)){const d=mk('div','hd'),b=mk('button');b.setAttribute('aria-expanded',false);const T=mk('b','',BK[c.b]+' '+nn(n)),gs=uq(gof(G,c.b,n));for(const[,x,k]of gs)T.append(gd('الألباني: '+x,k));if(!gs.length&&c.b>5){const e=gx(G,c.b,n),h=e.find(z=>z[0]<2),y=e.find(z=>z[0]>1);if(h)T.append(gd('متنه في '+BK[h[0]],0));else if(y){const g=gof(G,...y)[0];T.append(gd('نظيره: '+g[1],0))}}b.append(T,mk('span','',line(c)));d.append(b);let x=null;
    b.onclick=async()=>{if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',!x.hidden);return}x=mk('div');const w=mk('p','','يُحمَّل النص…');x.append(w);d.append(x);b.setAttribute('aria-expanded',true);
-    try{const T=await part(c.b,n),tx=T[(n-1)%600];w.textContent=tx;const y=mk('button','cp','نسخ');y.onclick=async()=>{const z=tx+' ['+BK[c.b]+'، '+nn(n)+' بترقيم العالمية]';try{await navigator.clipboard.writeText(z);y.textContent='نُسخ'}catch(e){const r=document.createRange();r.selectNodeContents(w);const g=getSelection();g.removeAllRanges();g.addRange(r);y.textContent='حُدّد النص، انسخه يدويًا'}};x.append(y)}
+    try{const T=await part(c.b,n),tx=T[(n-1)%600];w.textContent=tx;const hk=hukm(G,c.b,n,tx);if(hk)x.append(hk);const y=mk('button','cp','نسخ');y.onclick=async()=>{const z=tx+' ['+BK[c.b]+'، '+nn(n)+' بترقيم العالمية]'+(gof(G,c.b,n).length?' [حكم الألباني: '+gof(G,c.b,n).map(z=>z[1]+' (رقم '+nn(z[0])+')').join('، ')+']':'');try{await navigator.clipboard.writeText(z);y.textContent='نُسخ'}catch(e){const r=document.createRange();r.selectNodeContents(w);const g=getSelection();g.removeAllRanges();g.addRange(r);y.textContent='حُدّد النص، انسخه يدويًا'}};x.append(y)}
     catch(e){x.remove();x=null;b.setAttribute('aria-expanded',false);b.lastChild.textContent='تعذّر تحميل النص. اضغط لإعادة المحاولة.'}};ls.append(d)}
   at+=30;mr.hidden=at>=Q.length};
- const fill=()=>{Q=[];at=0;ls.replaceChildren();for(const c of A)if((fu===-9||nb(c,1)===fu)&&(fd===-9||nb(c,-1)===fd))for(const n of F[c.i])Q.push([c,n]);Q.sort((a,b)=>a[0].b-b[0].b||a[1]-b[1]);cn.textContent=ar(Q.length)+' حديث بالمكرر. اضغط الحديث لتقرأ نصه.';more()};
+ const fill=()=>{Q=[];at=0;ls.replaceChildren();for(const c of A)if((fu===-9||nb(c,1)===fu)&&(fd===-9||nb(c,-1)===fd))for(const n of F[c.i])if(fg<0||gk(G,c.b,n).includes(fg))Q.push([c,n]);Q.sort((a,b)=>a[0].b-b[0].b||a[1]-b[1]);cn.textContent=ar(Q.length)+' حديث بالمكرر. اضغط الحديث لتقرأ نصه.';more()};
  mr.onclick=more;fill()}
 function pick(v){sel=v;if(v>=0&&!lay.vis[NM[v][1]].has(v)&&M.get(v)){extra=new Set([v]);build()}else paint();panel();
  if(v>=0){const n=lay.nodes.get(NM[v][1]+'|'+v);if(n){const w=$('wrap'),r=w.getBoundingClientRect(),o={behavior:calm?'auto':'smooth'};if(lay.W>w.clientWidth){w.scrollTo({left:n.x+n.s/2-w.clientWidth/2-(lay.W-w.clientWidth),...o})}const y=r.top+scrollY+n.y-innerHeight*.3;scrollTo({top:Math.max(0,y),...o})}}}
@@ -218,6 +253,16 @@ async function start(d){try{const[N_,C]=await Promise.all([get('names.json'),get
  calc();$('ld').remove();ww=$('wrap').clientWidth;await document.fonts?.ready;build();panel();ro.observe($('wrap'));
  let a=0,b=0;for(const c of CH)for(const v of c.s){}$('cv').textContent=`في هذا النهر ${ar(tot)} سلسلة، ضُبط فيها ${ar(NM.length)} راويًا، وهم يغطون نحو ٧٤٪ من مواضع الأسماء في الأسانيد.`}
  catch(e){$('ld').textContent='تعذّر تحميل البيانات. أعد فتح الصفحة.'}}
+// التثبيت والعمل دون اتصال (على الموقع لا داخل نافذة أخرى)
+if(window.top===window&&'serviceWorker'in navigator&&/github\.io$|^localhost$/.test(location.hostname)){
+ const I=$('in'),alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);let ev=null,going=false;
+ if(!alone){I.hidden=false;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>{I.hidden=true;ev=null});
+  I.onclick=async()=>{if(ev){const e=ev;ev=null;e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')I.hidden=true;return}
+   const o=mk('ol');for(const t of ios?['افتح هذه الصفحة في Safari.','اضغط زر المشاركة أسفل الشاشة (مربع يخرج منه سهم).','اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».']:['افتح هذه الصفحة في متصفح Chrome نفسه، لا من داخل تطبيق آخر.','اضغط النقاط الثلاث ⋮ أعلى الشاشة.','اختر «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».'])o.append(mk('li','',t));$('ih').querySelector('div').replaceChildren(o);$('ih').showModal()}}
+ const had=!!navigator.serviceWorker.controller,ask=w=>{const u=$('up');u.hidden=false;u.querySelector('button').onclick=()=>{going=true;w.postMessage('update')}};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&going)location.reload()});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{if(r.waiting&&had)ask(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
+}
 window.claude?.hot?.snapshot(()=>({book,top:top_,sel,mad}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
