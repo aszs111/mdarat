@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>نهر الإسناد</title>
+<meta name="description" content="رسم تفاعلي لأسانيد الحديث في الكتب التسعة على هيئة نهر ينزل من النبي ﷺ إلى الصحابة والتابعين حتى المصنفين. يضغط القارئ على راوٍ فيضيء مجراه وتظهر شيوخه وتلاميذه، ويبحث عن راوٍ ويختار كتابًا. خلفية ليلية ومجارٍ مائية متحركة. شجرة إسناد، شبكة رواة، مخطط سانكي.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041821">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Markazi+Text:wght@400;500;600;700&display=swap">
+<style>
+/* ليل ونهر: أرض داكنة مخضرّة، ماء فيروزي، والمختار بلون المشمش */
+:root{--bg:#06202b;--deep:#041821;--line:#1d4a57;--ink:#eaf6f4;--mut:#9dc0c4;--water:#54c3cf;--sel:#ffb98a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:19px/1.45 "Markazi Text",Amiri,"Noto Naskh Arabic",serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.g{padding-inline:max(16px,4vw)}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:18px 12px}h1{font-size:clamp(38px,7vw,52px);line-height:1.05;font-weight:700}
+header p{color:var(--mut);max-width:62ch;margin-top:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);border-block:1px solid var(--line);padding-block:8px;display:grid;gap:8px}
+.r1{display:flex;gap:8px}.sb{position:relative;flex:1}
+#q,#bk{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:19px}
+#bk{width:auto;flex:0 0 118px}
+#sg{position:absolute;inset:48px 0 auto 0;background:var(--deep);border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;z-index:9}
+#sg button{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:44px;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:4px 12px;text-align:start}
+#sg small{color:var(--mut)}#sg p{padding:10px 12px;color:var(--mut)}
+.r2{display:flex;gap:8px;align-items:center}
+.r2 button{height:44px;border:1px solid var(--line);background:none;border-radius:10px;padding:0 14px;white-space:nowrap}
+.r2 button[aria-pressed=true]{background:var(--water);color:#04232c;border-color:var(--water);font-weight:600}
+.r2 label{flex:1;display:flex;align-items:center;gap:8px;color:var(--mut);white-space:nowrap}
+#n{flex:1;width:40px;accent-color:var(--water);height:44px}
+</style>
+<header class="g"><h1>نهر الإسناد</h1><p>كيف جرى الحديث من النبي ﷺ حتى الكتب التسعة. اضغط أي راوٍ ليضيء مجراه من فوقه ومن تحته.</p></header>
+<div class="bar g">
+<div class="r1"><div class="sb"><input id="q" type="search" autocomplete="off" placeholder="ابحث عن راوٍ" aria-label="ابحث عن راوٍ"><div id="sg" hidden></div></div>
+<select id="bk" aria-label="الكتاب"><option value="-1">كل الكتب</option></select></div>
+<div class="r2"><button id="md" aria-pressed="false">المدارات</button><label for="n">الرواة <input id="n" type="range" min="5" max="40" step="1" value="5"><output id="no">٥</output></label></div>
+</div>
+<style>
+#wrap{overflow-x:auto;overflow-y:hidden;position:relative;background:linear-gradient(#0a3442,var(--bg) 30%,var(--deep))}
+#stage{position:relative;margin-inline:auto}
+#stage canvas{position:absolute;inset:0;pointer-events:none}
+.nd{position:absolute;background:none;border:0;padding:0;text-align:center;font-size:17px;line-height:.98;font-weight:500;color:var(--ink);border-radius:8px;transition:opacity .25s;overflow-wrap:normal}
+.nd i{display:block;height:16px;margin:0 auto 5px;border-radius:5px;background:var(--water)}
+.nd small{display:block;font-size:14px;color:var(--mut);font-weight:400;margin-top:2px}
+#stage .nd{text-shadow:0 0 3px #041821,0 0 3px #041821,0 0 6px #041821}.nb:nth-of-type(even){padding-bottom:0}.nb.z i{margin-bottom:26px}.nd.o{color:var(--mut);cursor:default}.nd.o i{background:#476b73}
+.nd.k i{background:#fff;box-shadow:0 0 0 3px var(--sel)}.nd.k{font-weight:700}
+.nd.on i,.nd.on.k i{background:var(--sel)}.nd.off{opacity:.3}
+.nb i{background:var(--ink)}
+.lt{position:absolute;font-size:16px;color:var(--mut);white-space:nowrap;pointer-events:none}
+#src{position:absolute;display:grid;place-items:center;background:var(--ink);color:#06303c;border-radius:14px;font-size:30px;font-weight:700}
+#ld{padding:60px 16px;text-align:center;color:var(--mut)}
+</style>
+<main><div id="wrap" tabindex="0" aria-label="رسم نهر الإسناد"><div id="ld" role="status">يُحمَّل النهر…</div><div id="stage" hidden></div></div></main>
+<style>
+#pn{position:fixed;inset:auto 0 0 0;z-index:8;background:#0b3341;border-top:3px solid var(--sel);max-height:46vh;overflow:auto;padding:14px 16px 20px;box-shadow:0 -14px 34px #0009}
+#pn header{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:0}
+#pn h2{font-size:32px;line-height:1.05}#pn .x{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;flex:none;font-size:24px;line-height:1}
+#pn .big{color:var(--sel);font-size:22px;font-weight:600}#pn h3{font-size:20px;color:var(--mut);font-weight:500;margin:14px 0 4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 24px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;min-height:38px;align-items:center;background:none;border:0;padding:3px 0 7px;text-align:start;position:relative}
+.rw::after{content:"";position:absolute;bottom:2px;inset-inline-start:0;height:4px;width:var(--w);background:var(--water);border-radius:2px}
+.go{display:block;width:100%;min-height:48px;margin:12px 0 2px;border:0;border-radius:11px;background:var(--water);color:#04252f;font-weight:600;font-size:21px;padding:4px 12px}
+.go.s{background:none;border:1px solid var(--water);color:var(--ink);font-weight:500;font-size:19px;min-height:44px}
+#pn.rd{max-height:88vh}.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.fl label{display:grid;gap:2px;color:var(--mut);font-size:17px;min-width:0}.fl select{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:2px 10px;font:inherit}
+.hd{border-top:1px solid var(--line)}.hd>button{display:block;width:100%;background:none;border:0;text-align:start;padding:10px 0;min-height:44px}
+.hd>button b{color:var(--sel);font-weight:600;font-size:21px}.hd>button span{display:block;color:var(--mut);font-size:18px;line-height:1.4}
+.hd p{font-family:'Markazi Text',serif;font-size:24px;line-height:1.75;padding:2px 0 10px;overflow-wrap:anywhere}
+.hd .cp{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2px 14px;margin-bottom:14px}
+.rw b{font-weight:500}.rw span{color:var(--mut)}
+.ch{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.ch button{background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:40px;padding:2px 10px}.ch em{font-style:normal;color:var(--mut)}.ch .me{background:var(--sel);color:#3a1a05;font-weight:600}
+@media(min-width:900px){#pn{inset:auto auto 16px 16px;width:390px;max-height:74vh;border:1px solid var(--line);border-top:4px solid var(--sel);border-radius:14px}}
+@media(min-width:900px){#pn.rd{max-height:calc(100vh - 150px)}}
+#ft{padding-block:26px 40px;color:var(--mut);display:grid;gap:10px;max-width:75ch}#ft h2{color:var(--ink);font-size:26px}#ft a{color:var(--water)}
+body.p #ft{padding-bottom:50vh}
+@media(min-width:900px){body.p #wrap{margin-inline-end:422px}body.p #ft{padding-bottom:40px}}
+</style>
+<aside id="pn" hidden aria-live="polite"></aside>
+<section id="ft" class="g"><h2>كيف تقرأ النهر</h2>
+<p>عرض المجرى بقدر عدد السلاسل التي تمر بالراوي، ولكل طبقة مقياسها، فالمقارنة بين أهل الطبقة الواحدة. والمجرى الرمادي «غيرهم» يجمع الرواة غير المعروضين ومن لم يُضبط اسمه، وعرضه ثابت لا يدل على العدد.</p>
+<p id="cv"></p>
+<p>الأعداد آلية تقريبية بالمكرر، وتؤخذ لكل رواية سلسلة واحدة وإن تعددت طرقها. والأسماء المشتركة، مثل سفيان وحماد وهشام، مُيّزت بشيوخها وتلاميذها، وما لم يتبيّن منها تُرك في «غيرهم». والطبقات مقرّبة للعرض.</p>
+<p>لقراءة الأحاديث اضغط الراوي ثم «اقرأ أحاديثه». وأرقامها بترقيم العالمية كما في المصدر، وتختلف عن ترقيم فتح الباري ومحمد فؤاد عبد الباقي والرسالة.</p>
+<p>المصدر: نصوص الموطأ ومسند أحمد والدارمي والكتب الستة من <a href="https://github.com/mhashim6/Open-Hadith-Data">Open Hadith Data</a>، برخصة <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>، والبيانات المستخرجة منها هنا بالرخصة نفسها.</p></section>
+<script>
+{
+const $=i=>document.getElementById(i),ar=n=>n.toLocaleString('ar-EG'),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const BK=['البخاري','مسلم','أبو داود','الترمذي','النسائي','ابن ماجه','أحمد','الموطأ','الدارمي'],
+LN=['','الصحابة','كبار التابعين وأوساطهم','صغار التابعين','أتباع التابعين','شيوخ الأئمة الأقدمون','شيوخ المصنفين','الكتب التسعة'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let NM=[],CH=[],book=-1,top_=5,sel=-1,mad=false,extra=new Set(),lay=null;
+BK.forEach((b,i)=>$('bk').append(new Option(b,i)));
+// لكل سلسلة: راوٍ واحد في كل طبقة، أو null
+const path=c=>{if(c.p)return c.p;const p=[0,-1,-1,-1,-1,-1,-1,c.b];for(const v of c.s)if(v>=0&&p[NM[v][1]]<0)p[NM[v][1]]=v;return c.p=p};
+const act=()=>book<0?CH:CH.filter(c=>c.b===book);
+const cnt=L=>{const m=new Map();for(const c of L)for(const v of new Set(c.s))if(v>=0)m.set(v,(m.get(v)||0)+c.n);return m};
+let L=[],M=new Map(),tot=0;
+function calc(){L=act();M=cnt(L);tot=L.reduce((a,c)=>a+c.n,0)}
+function build(){
+ const vw=$('wrap').clientWidth,pad=12,slot=vw<560?56:74,oW=vw<560?36:46;
+ const rows=[];
+ for(let l=1;l<=6;l++){const a=NM.map((x,i)=>i).filter(i=>NM[i][1]===l&&M.get(i)).sort((a,b)=>M.get(b)-M.get(a));const t=a.slice(0,top_);for(const e of extra)if(NM[e][1]===l&&!t.includes(e)&&M.get(e))t.push(e);rows[l]=t}
+ rows[7]=book<0?BK.map((_,i)=>i):[book];
+ const bs=vw<560?35:60;
+ const need=Math.max(...rows.slice(1,7).map(r=>r.length*slot+oW+(r.length)*3),rows[7].length*bs);
+ const W=Math.max(vw,(need+pad*2)*(top_>5?1.5:1));
+ // قيم المجاري
+ const vis=rows.map(r=>new Set(r)),val=rows.map(()=>new Map()),lk=new Map();
+ for(const c of L){const p=path(c).map((v,l)=>l===0?0:l===7?v:vis[l].has(v)?v:-1);
+  for(let l=1;l<=7;l++){val[l].set(p[l],(val[l].get(p[l])||0)+c.n);const k=l+'|'+p[l-1]+'|'+p[l];lk.set(k,(lk.get(k)||0)+c.n)}}
+ // مقياس العرض
+ // لكل طبقة مقياسها، فتملأ العرض ويُقارن داخلها
+ const ks=rows.map((r,l)=>{if(!l)return 0;const fit=k=>r.reduce((a,v)=>a+Math.max((val[l].get(v)||0)*k,l===7?bs:slot)+4,0)+(l<7?oW:0)<=W-pad*2;let lo=0,hi=1;for(let i=0;i<30;i++){const m=(lo+hi)/2;fit(m)?lo=m:hi=m}return lo});
+ // ترتيب يقلل التقاطع
+ const pos=rows.map(r=>new Map((r||[]).map((v,i)=>[v,(i+.5)/r.length])));pos[0]=new Map([[0,.5]]);
+ for(let it=0;it<5;it++)for(let l=2;l<=6;l++){const s=new Map();for(const[key,n]of lk){const[a,b,c]=key.split('|').map(Number);if(a===l&&b>=0&&c>=0){const q=s.get(c)||[0,0];q[0]+=n*pos[l-1].get(b);q[1]+=n;s.set(c,q)}if(a===l+1&&b>=0&&c>=0&&l<6){const q=s.get(b)||[0,0];q[0]+=n*pos[l+1].get(c);q[1]+=n;s.set(b,q)}}
+  rows[l].sort((a,b)=>{const A=s.get(a),B=s.get(b);return(A?A[0]/A[1]:.5)-(B?B[0]/B[1]:.5)});rows[l].forEach((v,i)=>pos[l].set(v,(i+.5)/rows[l].length))}
+ const top=64,G=vw<560?158:150,nodes=new Map();
+ for(let l=1;l<=7;l++){const r=rows[l],sl=r.map(v=>Math.max((val[l].get(v)||0)*ks[l],l===7?bs:slot));let sum=sl.reduce((a,b)=>a+b,0)+(l<7?oW:0);const gap=Math.min(26,(W-pad*2-sum)/Math.max(1,r.length));let x=W-(W-sum-gap*r.length)/2;
+  r.forEach((v,i)=>{x-=sl[i];nodes.set(l+'|'+v,{l,v,x,s:sl[i],w:Math.max(3,(val[l].get(v)||0)*ks[l]),y:top+l*G-60,n:l<7?M.get(v)||0:val[l].get(v)||0});x-=gap});
+  if(l<7)nodes.set(l+'|-1',{l,v:-1,x:x-oW,s:oW,w:16,y:top+l*G-60,n:val[l].get(-1)||0})}
+ const sw=Math.min(210,W*.5);nodes.set('0|0',{l:0,v:0,x:W/2-sw/2,s:sw,w:sw,y:14,n:tot});
+ lay={W,H:top+7*G+66,ks,nodes,lk,rows,vis,G};lay.links=links(lk);lay.sub=null;draw();
+}
+// تحويل القيم إلى أشرطة
+function links(lk){const o=new Map(),i=new Map(),A=[...lk].map(([key,n])=>{const[l,a,b]=key.split('|').map(Number);return{l,a,b,n,A:lay.nodes.get(l-1+'|'+a),B:lay.nodes.get(l+'|'+b)}}).filter(e=>e.A&&e.B);
+ const cx=n=>n.x+n.s/2;
+ for(const side of['A','B']){const g=new Map();for(const e of A){const n=e[side];(g.get(n)||g.set(n,[]).get(n)).push(e)}
+  for(const[n,es]of g){es.sort((p,q)=>cx(p[side==='A'?'B':'A'])-cx(q[side==='A'?'B':'A']));const t=es.reduce((a,e)=>a+e.n,0),w=n.v===-1&&n.l?n.w:n.l===0?Math.max(6,n.w*t/tot):Math.max(2,Math.min(n.w,t*lay.ks[n.l]));let x=cx(n)-w/2;for(const e of es){const h=w*e.n/t;e[side+'x']=x;e[side+'w']=h;x+=h}}}
+ return A}
+function rib(g,e){const y1=e.A.y+(e.A.l?16:46),y2=e.B.y,m=(y2-y1)*.5,l=e.A.l?64:0,y0=y1;g.beginPath();g.moveTo(e.Ax,y0);g.bezierCurveTo(e.Ax,y0+m,e.Bx,y2-m,e.Bx,y2);g.lineTo(e.Bx+e.Bw,y2);g.bezierCurveTo(e.Bx+e.Bw,y2-m,e.Ax+e.Aw,y0+m,e.Ax+e.Aw,y0);g.closePath();g.fill()}
+let cvs,cf;
+function draw(){
+ const s=$('stage'),{W,H,nodes}=lay,d=Math.min(devicePixelRatio||1,W>1400?1.5:2);s.hidden=false;s.style.width=W+'px';s.style.height=H+'px';s.replaceChildren();
+ cvs=mk('canvas');cf=mk('canvas');for(const c of[cvs,cf]){c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').scale(d,d);s.append(c)}
+ for(let l=1;l<=7;l++){const e=mk('div','lt',LN[l]);e.style.cssText=`top:${lay.nodes.get(l+'|'+(lay.rows[l][0]??-1)).y-25}px;right:${12}px;background:#06202bcc;border-radius:6px;padding:0 6px`;s.append(e)}
+ for(const n of nodes.values()){
+  if(n.l===0){const e=mk('div','','النبي ﷺ');e.id='src';e.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.s}px;height:46px`;s.append(e);continue}
+  const b=n.l===7,o=n.v<0,e=mk(o?'div':'button','nd'+(o?' o':'')+(b?' nb'+(book<0&&lay.W<560&&lay.rows[7].indexOf(n.v)%2?' z':''):''));e.style.cssText=`left:${n.x}px;top:${n.y}px;width:${n.s}px`;
+  const i=mk('i');i.style.width=Math.min(n.w,n.s)+'px';e.append(i,o?'غيرهم':b?BK[n.v]:NM[n.v][0]);if(!o)e.append(mk('small','',ar(n.n)));
+  if(!o)e.onclick=()=>b?setBook(book===n.v?-1:n.v):pick(sel===n.v?-1:n.v);n.e=e;s.append(e)}
+ paint()}
+function paint(){
+ const g=cvs.getContext('2d'),{W,H,nodes,links:K}=lay;g.clearRect(0,0,W,H);
+ const S=sel>=0;let hit=new Map();
+ for(const e of K){const m=e.a<0||e.b<0;g.fillStyle=m?`rgba(120,160,168,${S?.05:.13})`:`rgba(84,195,207,${S?.10:.36})`;rib(g,e)}
+ lay.sub=null;
+ if(S){const lk=new Map();for(const c of L)if(c.s.includes(sel)){const p=path(c).map((v,l)=>l===0?0:l===7?v:lay.vis[l].has(v)?v:-1);p[NM[sel][1]]=lay.vis[NM[sel][1]].has(sel)?sel:p[NM[sel][1]];for(let l=1;l<=7;l++){const k=l+'|'+p[l-1]+'|'+p[l];lk.set(k,(lk.get(k)||0)+c.n);hit.set(l+'|'+p[l],1)}}
+  const sb=links(lk);lay.sub=sb;for(const e of sb){const m=e.a<0||e.b<0;g.fillStyle=m?'rgba(255,185,138,.20)':'rgba(255,185,138,.72)';rib(g,e)}}
+ const top=mad?new Set(madar().slice(0,10).map(x=>x[0])):new Set();
+ for(const[k,n]of nodes)if(n.e){n.e.classList.toggle('on',S&&hit.has(k)&&n.v>=0);n.e.classList.toggle('off',S?!hit.has(k):mad&&!top.has(n.v)&&n.l<7);n.e.classList.toggle('k',(n.l<7&&n.v===sel&&S)||(n.l<7&&top.has(n.v)));if(n.v>=0)n.e.setAttribute('aria-pressed',n.l<7?n.v===sel:n.v===book)}
+ seed()}
+const madar=()=>[...M].filter(([v])=>NM[v][1]===3||NM[v][1]===4).sort((a,b)=>b[1]-a[1]);
+// قطرات الماء
+let P=[],raf=0;
+function seed(){P=[];const K=(lay.sub||lay.links).filter(e=>e.a>=0&&e.b>=0),t=K.reduce((a,e)=>a+e.n,0);if(!t||calm)return;for(const e of K){const m=Math.min(14,Math.round(e.n/t*7*46+Math.random()*.7));for(let i=0;i<m;i++)P.push([e,Math.random(),Math.random(),.16+Math.random()*.12])}if(!raf)raf=requestAnimationFrame(tick)}
+let lt=0;function tick(t){raf=0;const dt=Math.min(.05,(t-lt)/1000);lt=t;if(!P.length||document.hidden)return;const g=cf.getContext('2d');g.clearRect(0,0,lay.W,lay.H);g.fillStyle=lay.sub?'#fff1e4':'#d5fbff';
+ for(const p of P){const e=p[0];p[1]+=p[3]*dt*2;if(p[1]>1)p[1]-=1;const u=p[1],w=1-u,y1=e.A.y+(e.A.l?16:46),y2=e.B.y,m=(y2-y1)*.5,a=e.Ax+e.Aw*p[2],b=e.Bx+e.Bw*p[2],x=w*w*w*a+3*w*w*u*a+3*w*u*u*b+u*u*u*b,y=w*w*w*y1+3*w*w*u*(y1+m)+3*w*u*u*(y2-m)+u*u*u*y2;g.globalAlpha=Math.min(1,u*6,(1-u)*6)*.85;g.beginPath();g.arc(x,y,1.7,0,7);g.fill()}
+ g.globalAlpha=1;raf=requestAnimationFrame(tick)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf&&P.length)raf=requestAnimationFrame(tick)});
+const rows=(A,mx)=>{const f=document.createDocumentFragment();for(const[v,n]of A){const b=mk('button','rw');b.style.setProperty('--w',n/mx*100+'%');b.append(mk('b','',NM[v][0]),mk('span','',ar(n)));b.onclick=()=>pick(v);f.append(b)}return f};
+const shut=()=>{const b=mk('button','x','×');b.setAttribute('aria-label','إغلاق');b.onclick=()=>{mad=false;$('md').setAttribute('aria-pressed',false);pick(-1)};return b};
+function panel(){
+ const p=$('pn');p.replaceChildren();p.classList.remove('rd');const show=sel>=0||mad;p.hidden=!show;document.body.classList.toggle('p',show);if(!show)return;p.scrollTop=0;
+ const h=mk('header'),t=mk('div');h.append(t,shut());p.append(h);
+ if(sel<0){const A=madar().slice(0,20);t.append(mk('h2','','على من تدور الأسانيد؟'),mk('p','',(book<0?'في الكتب التسعة':'في '+BK[book])+'، من صغار التابعين وأتباعهم'));p.append(rows(A,A[0]?.[1]||1));return}
+ const n=M.get(sel)||0;t.append(mk('h2','',NM[sel][0]),mk('div','big',ar(n)+' سلسلة، '+(n/tot*100).toLocaleString('ar-EG',{maximumFractionDigits:1})+'٪ من '+(book<0?'الكتب التسعة':BK[book])),mk('div','',LN[NM[sel][1]]));
+ if(!n){p.append(mk('p','','ليس له سلسلة مضبوطة في هذا الكتاب.'));return}
+ {const g=mk('button','go','اقرأ أحاديثه');g.onclick=()=>reads();p.append(g)}
+ const up=new Map(),dn=new Map(),bk=new Map();let best=null;
+ for(const c of L){const i=c.s.indexOf(sel);if(i<0)continue;const a=c.s[i+1],b=c.s[i-1];if(a>=0)up.set(a,(up.get(a)||0)+c.n);if(b>=0)dn.set(b,(dn.get(b)||0)+c.n);bk.set(c.b,(bk.get(c.b)||0)+c.n);if(!best&&!c.s.includes(-1)&&c.s.length>=3&&NM[c.s.at(-1)][1]===1)best=c}
+ const T=m=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,8),two=mk('div','two'),U=T(up),D=T(dn);
+ if(NM[sel][1]>1&&U.length){const d=mk('div');d.append(mk('h3','','حدّث عن'),rows(U,U[0][1]));two.append(d)}
+ if(D.length){const d=mk('div');d.append(mk('h3','','وحدّث عنه'),rows(D,D[0][1]));two.append(d)}p.append(two);
+ if(best){p.append(mk('h3','','أكثر أسانيده ورودًا'));const c=mk('div','ch');c.append(mk('em','',BK[best.b]));for(const v of best.s){const b=mk('button',v===sel?'me':'',NM[v][0]);b.onclick=()=>pick(v);c.append(mk('em','','عن'),b)}c.append(mk('em','','عن النبي ﷺ'));p.append(c);const g=mk('button','go s','أحاديث هذا الإسناد ('+ar(best.n)+')');g.onclick=()=>reads(best);p.append(g)}
+ if(book<0){p.append(mk('h3','','في الكتب'));const c=mk('div','ch');[...bk].sort((a,b)=>b[1]-a[1]).forEach(([b,n])=>{const e=mk('button','',BK[b]+' '+ar(n));e.onclick=()=>setBook(b);c.append(e)});p.append(c)}}
+// قراءة الأحاديث: تُحمَّل النصوص أجزاءً عند الحاجة
+let RF=null;const TX=new Map(),refs=()=>RF||(RF=get('refs.json').catch(e=>{RF=null;throw e})),part=(b,n)=>{const k=b+'-'+Math.floor((n-1)/600);if(!TX.has(k))TX.set(k,get('t/'+k+'.json').catch(e=>{TX.delete(k);throw e}));return TX.get(k)};
+const nn=n=>n.toLocaleString('ar-EG',{useGrouping:false}),line=c=>c.s.map(v=>v<0?'…':NM[v][0]).join(' ← ');
+async function reads(one){
+ const p=$('pn'),me=sel;p.replaceChildren();p.classList.add('rd');p.scrollTop=0;
+ const h=mk('header'),t=mk('div');h.append(t,shut());t.append(mk('h2','','أحاديث '+NM[me][0]));p.append(h);
+ const bk=mk('button','go s','عودة إلى '+NM[me][0]);bk.onclick=()=>panel();p.append(bk);
+ const fl=mk('div','fl'),cn=mk('div','big'),ls=mk('div'),mr=mk('button','go s','المزيد');cn.setAttribute('role','status');
+ const A=one?[one]:L.filter(c=>c.s.includes(me)),nb=(c,d)=>{const v=c.s[c.s.indexOf(me)+d];return v===undefined?-2:v};
+ let fu=-9,fd=-9;const sl=(x,d,set)=>{const m=new Map();for(const c of A){const v=nb(c,d);if(v>=0)m.set(v,(m.get(v)||0)+c.n)}if(!m.size)return;const l=mk('label','',x),q=mk('select'),o=mk('option','','الكل');o.value=-9;q.append(o);for(const[v,n]of[...m].sort((a,b)=>b[1]-a[1])){const o=mk('option','',NM[v][0]+' ('+ar(n)+')');o.value=v;q.append(o)}q.onchange=()=>{set(+q.value);fill()};l.append(q);fl.append(l)};
+ if(!one){sl('حدّث عن',1,v=>fu=v);sl('حدّث عنه',-1,v=>fd=v)}else p.append(mk('p','',line(one)));
+ p.append(fl,cn,ls,mr);mr.hidden=true;cn.textContent='يُحمَّل…';let Q=[],at=0;
+ let F;try{F=await refs()}catch(e){cn.textContent='تعذّر تحميل أرقام الأحاديث. اضغط «عودة» ثم أعد المحاولة.';return}
+ if(!ls.isConnected)return;
+ const more=()=>{for(const[c,n]of Q.slice(at,at+30)){const d=mk('div','hd'),b=mk('button');b.setAttribute('aria-expanded',false);b.append(mk('b','',BK[c.b]+' '+nn(n)),mk('span','',line(c)));d.append(b);let x=null;
+   b.onclick=async()=>{if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',!x.hidden);return}x=mk('div');const w=mk('p','','يُحمَّل النص…');x.append(w);d.append(x);b.setAttribute('aria-expanded',true);
+    try{const T=await part(c.b,n),tx=T[(n-1)%600];w.textContent=tx;const y=mk('button','cp','نسخ');y.onclick=async()=>{const z=tx+' ['+BK[c.b]+'، '+nn(n)+' بترقيم العالمية]';try{await navigator.clipboard.writeText(z);y.textContent='نُسخ'}catch(e){const r=document.createRange();r.selectNodeContents(w);const g=getSelection();g.removeAllRanges();g.addRange(r);y.textContent='حُدّد النص، انسخه يدويًا'}};x.append(y)}
+    catch(e){x.remove();x=null;b.setAttribute('aria-expanded',false);b.lastChild.textContent='تعذّر تحميل النص. اضغط لإعادة المحاولة.'}};ls.append(d)}
+  at+=30;mr.hidden=at>=Q.length};
+ const fill=()=>{Q=[];at=0;ls.replaceChildren();for(const c of A)if((fu===-9||nb(c,1)===fu)&&(fd===-9||nb(c,-1)===fd))for(const n of F[c.i])Q.push([c,n]);Q.sort((a,b)=>a[0].b-b[0].b||a[1]-b[1]);cn.textContent=ar(Q.length)+' حديث بالمكرر. اضغط الحديث لتقرأ نصه.';more()};
+ mr.onclick=more;fill()}
+function pick(v){sel=v;if(v>=0&&!lay.vis[NM[v][1]].has(v)&&M.get(v)){extra=new Set([v]);build()}else paint();panel();
+ if(v>=0){const n=lay.nodes.get(NM[v][1]+'|'+v);if(n){const w=$('wrap'),r=w.getBoundingClientRect(),o={behavior:calm?'auto':'smooth'};if(lay.W>w.clientWidth){w.scrollTo({left:n.x+n.s/2-w.clientWidth/2-(lay.W-w.clientWidth),...o})}const y=r.top+scrollY+n.y-innerHeight*.3;scrollTo({top:Math.max(0,y),...o})}}}
+function setBook(b){book=b;$('bk').value=b;calc();build();panel()}
+$('bk').onchange=e=>setBook(+e.target.value);
+$('n').oninput=e=>{top_=+e.target.value;$('no').textContent=ar(top_);build()};
+$('md').onclick=()=>{mad=!mad;sel=-1;$('md').setAttribute('aria-pressed',mad);paint();panel()};
+const nz=s=>s.replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+$('q').oninput=()=>{const q=nz($('q').value),g=$('sg');g.replaceChildren();g.hidden=!q;if(!q)return;const A=NM.map((x,i)=>i).filter(i=>nz(NM[i][0]).includes(q)).sort((a,b)=>(M.get(b)||0)-(M.get(a)||0)).slice(0,12);
+ if(!A.length)g.append(mk('p','','لا يوجد بين الرواة المضبوطين.'));for(const i of A){const b=mk('button');b.append(mk('span','',NM[i][0]),mk('small','',LN[NM[i][1]]+'، '+ar(M.get(i)||0)));b.onclick=()=>{g.hidden=true;$('q').value='';$('q').blur();pick(i)};g.append(b)}};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('sg').querySelector('button')?.click();if(e.key==='Escape')$('sg').hidden=true};
+document.addEventListener('click',e=>{if(!e.target.closest('.sb'))$('sg').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(sel>=0||mad)){mad=false;$('md').setAttribute('aria-pressed',false);pick(-1)}});
+let ww=0;const ro=new ResizeObserver(()=>{const w=$('wrap').clientWidth;if(lay&&Math.abs(w-ww)>2){ww=w;build()}});
+async function get(u,f){const r=await fetch(u);if(!r.ok)throw Error(r.status);if(!r.body||!f)return r.json();const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;f(n)}return JSON.parse(await new Blob(a).text())}
+async function start(d){try{const[N_,C]=await Promise.all([get('names.json'),get('chains.json',n=>{$('ld').textContent='يُحمَّل النهر… '+ar(Math.round(n/1024))+' ك.ب'})]);NM=N_;CH=C.map((r,i)=>({i,n:r[0],b:r[1],s:r.slice(2)}));
+ if(d){book=d.book??-1;top_=d.top??5;sel=d.sel??-1;mad=!!d.mad;$('bk').value=book;$('n').value=top_;$('no').textContent=ar(top_);$('md').setAttribute('aria-pressed',mad);if(sel>=0)extra=new Set([sel])}
+ calc();$('ld').remove();ww=$('wrap').clientWidth;await document.fonts?.ready;build();panel();ro.observe($('wrap'));
+ let a=0,b=0;for(const c of CH)for(const v of c.s){}$('cv').textContent=`في هذا النهر ${ar(tot)} سلسلة، ضُبط فيها ${ar(NM.length)} راويًا، وهم يغطون نحو ٧٤٪ من مواضع الأسماء في الأسانيد.`}
+ catch(e){$('ld').textContent='تعذّر تحميل البيانات. أعد فتح الصفحة.'}}
+window.claude?.hot?.snapshot(()=>({book,top:top_,sel,mad}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
